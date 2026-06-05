@@ -44,6 +44,8 @@ export const userSignup = async (
       httpOnly: true,
       signed: true,
       path: "/",
+      sameSite: "none",
+      secure: true,
     });
     const token = createToken(user._id.toString(), user.email, "7d");
     const expires = new Date();
@@ -89,6 +91,8 @@ export const userlogin = async (
       httpOnly: true,
       signed: true,
       path: "/",
+      sameSite: "none",
+      secure: true,
     });
     const token = createToken(user._id.toString(), user.email, "7d");
     const expires = new Date();
@@ -156,6 +160,8 @@ export const userLogout = async (
       httpOnly: true,
       signed: true,
       path: "/",
+      sameSite: "none",
+      secure: true,
     });
     return res
       .status(200)
