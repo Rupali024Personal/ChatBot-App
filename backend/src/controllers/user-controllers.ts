@@ -41,7 +41,6 @@ export const userSignup = async (
     //create token and store cookies
 
     res.clearCookie(COOKIE_NAME, {
-      domain: "localhost",
       httpOnly: true,
       signed: true,
       path: "/",
@@ -51,10 +50,11 @@ export const userSignup = async (
     expires.setDate(expires.getDate() + 7);
     res.cookie(COOKIE_NAME, token, {
       path: "/",
-      domain: "localhost",
+      secure: true,
       expires,
       httpOnly: true,
       signed: true,
+      sameSite: "none",
     });
 
     return res
@@ -86,7 +86,6 @@ export const userlogin = async (
     }
 
     res.clearCookie(COOKIE_NAME, {
-      domain: "localhost",
       httpOnly: true,
       signed: true,
       path: "/",
@@ -96,10 +95,11 @@ export const userlogin = async (
     expires.setDate(expires.getDate() + 7);
     res.cookie(COOKIE_NAME, token, {
       path: "/",
-      domain: "localhost",
+      sameSite: "none",
       expires,
       httpOnly: true,
       signed: true,
+      secure: true,
     });
 
     return res
@@ -153,7 +153,6 @@ export const userLogout = async (
       return res.status(401).send("Permissions didn\'t match");
     }
     res.clearCookie(COOKIE_NAME, {
-      domain: "localhost",
       httpOnly: true,
       signed: true,
       path: "/",
