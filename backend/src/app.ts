@@ -11,7 +11,7 @@ const app = express();
 
 //middlewares
 app.use(
-  cors({ origin: "https://chat-bot-app-five.vercel.app/", credentials: true }),
+  cors({ origin: "https://chat-bot-app-five.vercel.app", credentials: true }),
 );
 app.use(express.json());
 app.use(cookieParser(process.env.COOKIE_SECRET));
