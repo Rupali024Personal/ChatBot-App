@@ -8,7 +8,10 @@ import { AuthProvider } from "./context/AuthProvider.tsx";
 import axios from "axios";
 import { Toaster } from "react-hot-toast";
 
-axios.defaults.baseURL = "https://chatbot-app-dyoy.onrender.com/api/v1";
+axios.defaults.baseURL =
+  import.meta.env.MODE === "production"
+    ? "http://localhost:5000/api/v1"
+    : "https://chatbot-app-dyoy.onrender.com/api/v1";
 axios.defaults.withCredentials = true;
 const theme = createTheme({
   typography: {
