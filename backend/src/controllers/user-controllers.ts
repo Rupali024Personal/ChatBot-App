@@ -4,6 +4,8 @@ import { compare, hash } from "bcrypt";
 import { createToken } from "../utils/token-manager.js";
 import { COOKIE_NAME } from "../utils/constant.js";
 
+const isDev = process.env.NODE_ENV !== "production";
+
 export const getAllUsers = async (
   req: Request,
   res: Response,
@@ -44,19 +46,17 @@ export const userSignup = async (
       httpOnly: true,
       signed: true,
       path: "/",
-      sameSite: "none",
-      secure: true,
+      ...(isDev ? { domain: "localhost" } : { sameSite: "none", secure: true }),
     });
     const token = createToken(user._id.toString(), user.email, "7d");
     const expires = new Date();
     expires.setDate(expires.getDate() + 7);
     res.cookie(COOKIE_NAME, token, {
       path: "/",
-      secure: true,
       expires,
       httpOnly: true,
       signed: true,
-      sameSite: "none",
+      ...(isDev ? { domain: "localhost" } : { sameSite: "none", secure: true }),
     });
 
     return res
@@ -91,19 +91,18 @@ export const userlogin = async (
       httpOnly: true,
       signed: true,
       path: "/",
-      sameSite: "none",
-      secure: true,
+      ...(isDev ? { domain: "localhost" } : { sameSite: "none", secure: true }),
     });
     const token = createToken(user._id.toString(), user.email, "7d");
     const expires = new Date();
     expires.setDate(expires.getDate() + 7);
     res.cookie(COOKIE_NAME, token, {
       path: "/",
-      sameSite: "none",
+
       expires,
       httpOnly: true,
       signed: true,
-      secure: true,
+      ...(isDev ? { domain: "localhost" } : { sameSite: "none", secure: true }),
     });
 
     return res
@@ -160,8 +159,7 @@ export const userLogout = async (
       httpOnly: true,
       signed: true,
       path: "/",
-      sameSite: "none",
-      secure: true,
+      ...(isDev ? { domain: "localhost" } : { sameSite: "none", secure: true }),
     });
     return res
       .status(200)

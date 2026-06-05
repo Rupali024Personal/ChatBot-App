@@ -9,14 +9,18 @@ config();
 
 const app = express();
 
+const allowedOrigin =
+  process.env.NODE_ENV === "production"
+    ? "https://chat-bot-app-five.vercel.app"
+    : "http://localhost:5173";
 //middlewares
-app.use(
-  cors({ origin: "https://chat-bot-app-five.vercel.app", credentials: true }),
-);
+app.use(cors({ origin: allowedOrigin, credentials: true }));
 app.use(express.json());
 app.use(cookieParser(process.env.COOKIE_SECRET));
 //remove in production
-app.use(morgan("dev"));
+if (process.env.NODE_ENV !== "production") {
+  app.use(morgan("dev"));
+}
 
 app.use("/api/v1", appRouter);
 
