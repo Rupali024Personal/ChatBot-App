@@ -49,7 +49,7 @@ const ChatItem = ({
       <Avatar sx={{ ml: "0" }}>
         <img src="openai.png" alt="openai" width={"30px"} />
       </Avatar>
-      <Box>
+      <Box sx={{ overflow: "auto" }}>
         {!messageBlocks && (
           <Typography sx={{ fontSize: "20px" }}>{content}</Typography>
         )}

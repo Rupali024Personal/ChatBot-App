@@ -75,6 +75,7 @@ const Chat = () => {
         height: "100%",
         mt: 3,
         gap: 3,
+        overflow: "hidden",
       }}
     >
       <Box
@@ -139,6 +140,7 @@ const Chat = () => {
           flex: { md: 0.8, xs: 1, sm: 1 },
           flexDirection: "column",
           px: 3,
+          overflow: "hidden",
         }}
       >
         <Typography
@@ -160,7 +162,7 @@ const Chat = () => {
             mx: "auto",
             display: "flex",
             flexDirection: "column",
-            overflow: "scroll",
+
             overflowX: "hidden",
             overflowY: "auto",
             scrollBehavior: "smooth",
