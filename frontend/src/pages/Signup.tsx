@@ -1,11 +1,12 @@
 import React, { useEffect } from "react";
 import CustomizedInput from "../components/shared/CustomizedInput";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { IoIosLogIn } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
 
 import toast from "react-hot-toast";
 import { useAuth } from "../context/useAuth";
+import GradientButton from "../components/custom_button/GradientButton";
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -46,7 +47,7 @@ const Signup = () => {
       <Box
         sx={{
           p: 8,
-          mt: 8,
+          mt: 0,
           display: { xs: "none", sm: "none", md: "flex" },
         }}
       >
@@ -89,25 +90,29 @@ const Signup = () => {
 
             <CustomizedInput type="text" name="name" label="Name" />
             <CustomizedInput type="email" name="email" label="Email" />
-            <CustomizedInput type="password" name="password" label="Password" />
-            <Button
+            <CustomizedInput
+              type="password"
+              name="password"
+              label="Password"
+              autoComplete="new-password"
+            />
+            <GradientButton
               type="submit"
               sx={{
-                px: 2,
-                py: 1,
                 mt: 2,
+                marginLeft: 0,
                 width: "400px",
                 borderRadius: 2,
-                bgcolor: "#00fffc",
+
                 ":hover": {
-                  bgcolor: "white",
-                  color: "black",
+                  bgcolor: "#1d446d",
+                  color: "white",
                 },
               }}
               endIcon={<IoIosLogIn />}
             >
               Sign Up
-            </Button>
+            </GradientButton>
           </Box>
         </form>
       </Box>

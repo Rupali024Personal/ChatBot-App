@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Box, Avatar, Typography, Button, IconButton } from "@mui/material";
-import { red } from "@mui/material/colors";
+import { Box, Avatar, Typography, IconButton } from "@mui/material";
 
 import ChatItem from "../components/chat/ChatItem";
 import { IoMdSend } from "react-icons/io";
@@ -12,27 +11,44 @@ import {
 } from "../helpers/api-communicator";
 import toast from "react-hot-toast";
 import { useAuth } from "../context/useAuth";
+import "../components/chat/Chat.css";
+import "../components/chat/Chat.css";
+import GradientButton from "../components/custom_button/GradientButton";
 
 type Message = {
   role: "user" | "assistant";
   content: string;
 };
+
 const Chat = () => {
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const auth = useAuth();
   const [chatMessages, setChatMessages] = useState<Message[]>([]);
+  const [loading, setLoading] = useState(false);
+
   const handleSubmit = async () => {
     const content = inputRef.current?.value as string;
+
+    if (!content || loading) return;
     if (inputRef && inputRef.current) {
       inputRef.current.value = "";
     }
     const newMessage: Message = { role: "user", content };
     setChatMessages((prev) => [...prev, newMessage]);
-    const chatData = await sendChatRequest(content);
-    setChatMessages([...chatData.chats]);
-    //
+
+    try {
+      setLoading(true);
+      const chatData = await sendChatRequest(content);
+      setChatMessages([...chatData.chats]);
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to get response");
+    } finally {
+      setLoading(false);
+    }
   };
+
   const handleDeleteChats = async () => {
     try {
       toast.loading("Deleting Chats", { id: "deletechats" });
@@ -44,6 +60,7 @@ const Chat = () => {
       toast.error("Deleting chats failed", { id: "deletechats" });
     }
   };
+
   useLayoutEffect(() => {
     if (auth?.isLoggedIn && auth.user) {
       toast.loading("Loading Chats", { id: "loadchats" });
@@ -58,6 +75,7 @@ const Chat = () => {
         });
     }
   }, [auth]);
+
   useEffect(() => {
     const checkAuth = async () => {
       if (!auth?.user) {
@@ -66,6 +84,7 @@ const Chat = () => {
     };
     checkAuth();
   }, [auth?.user, navigate]);
+
   return (
     <Box
       sx={{
@@ -74,10 +93,11 @@ const Chat = () => {
         width: "100%",
         height: "100%",
         mt: 3,
-        gap: 3,
+        gap: "1px",
         overflow: "hidden",
       }}
     >
+      {/* SideBar*/}
       <Box
         sx={{
           display: { md: "flex", xs: "none", sm: "none" },
@@ -85,75 +105,87 @@ const Chat = () => {
           flexDirection: "column",
         }}
       >
-        <Box
-          sx={{
-            display: "flex",
-            width: "100%",
+        <div
+          className="sidebar-card"
+          style={{
+            margin: "0 8px 0 4px",
+            width: "40vh",
             height: "60vh",
-            bgcolor: "rgb(17,29,39)",
-            borderRadius: 5,
-            flexDirection: "column",
-            mx: 3,
           }}
         >
-          <Avatar
-            sx={{
-              mx: "auto",
-              my: 2,
-              bgcolor: "white",
-              color: "black",
-              fontWeight: 700,
-            }}
-          >
-            {auth?.user?.name[0]}
-            {auth?.user?.name.split(" ")[1][0]}
-          </Avatar>
-          <Typography sx={{ mx: "auto", fontFamily: "work sans" }}>
-            You are talking to a ChatBOT
-          </Typography>
-          <Typography sx={{ mx: "auto", fontFamily: "work sans", my: 4, p: 3 }}>
-            You can ask some questions related to Knowledge, Business, Advices,
-            Education, etc. But avoid sharing personal information
-          </Typography>
-          <Button
-            onClick={handleDeleteChats}
-            sx={{
-              width: "200px",
-              my: "auto",
-              color: "white",
-              fontWeight: "700",
-              borderRadius: 3,
-              mx: "auto",
-              bgcolor: red[300],
-              ":hover": {
-                bgcolor: red.A400,
-              },
-            }}
-          >
-            Clear Conversation
-          </Button>
-        </Box>
+          <div className="sidebar-content">
+            <Avatar className="sidebar-avatar">
+              {auth?.user?.name[0]}
+              {auth?.user?.name.split(" ")[1][0]}
+            </Avatar>
+
+            <Typography className="sidebar-label">
+              You are talking to a ChatBOT
+            </Typography>
+
+            <hr className="sidebar-divider" />
+
+            <Typography className="sidebar-hint">
+              You can ask questions related to Knowledge, Business, Advice,
+              Education, and more. Avoid sharing personal information.
+            </Typography>
+
+            <GradientButton
+              onClick={handleDeleteChats}
+              sx={{
+                borderRadius: 8,
+                marginTop: 8,
+                "&:hover": {
+                  bgcolor: "rgb(104, 24, 24)",
+                },
+              }}
+            >
+              Clear Conversation
+            </GradientButton>
+          </div>
+        </div>
       </Box>
+
+      {/* Chat section*/}
       <Box
         sx={{
           display: "flex",
           flex: { md: 0.8, xs: 1, sm: 1 },
           flexDirection: "column",
-          px: 3,
+          px: 1,
           overflow: "hidden",
         }}
       >
-        <Typography
-          sx={{
-            fontSize: "40px",
-            color: "white",
-            mb: 2,
-            mx: "auto",
-            fontWeight: "600",
-          }}
-        >
-          Model - GPT 3.5 Turbo
-        </Typography>
+        {/* Header */}
+        <div className="chat-header-row">
+          <div className="chat-header-line" />
+          <Typography className="chat-header-title">
+            Model — <span className="chat-header-accent">Gemini 2.5 Flash</span>
+          </Typography>
+          <div className="chat-header-line" />
+        </div>
+
+        {loading && (
+          <Box className="chat-loader-overlay">
+            <div className="loader">
+              <div className="bar1"></div>
+              <div className="bar2"></div>
+              <div className="bar3"></div>
+              <div className="bar4"></div>
+              <div className="bar5"></div>
+              <div className="bar6"></div>
+              <div className="bar7"></div>
+              <div className="bar8"></div>
+              <div className="bar9"></div>
+              <div className="bar10"></div>
+              <div className="bar11"></div>
+              <div className="bar12"></div>
+            </div>
+
+            <Typography className="chat-loader-text">Thinking...</Typography>
+          </Box>
+        )}
+        {/* Messages — vertical scroll only */}
         <Box
           sx={{
             width: "100%",
@@ -162,43 +194,45 @@ const Chat = () => {
             mx: "auto",
             display: "flex",
             flexDirection: "column",
-
+            position: "relative",
             overflowX: "hidden",
             overflowY: "auto",
             scrollBehavior: "smooth",
+            scrollbarColor: "#1ec6b6",
+            scrollbarWidth: "thin",
           }}
         >
           {chatMessages.map((chat, index) => (
             <ChatItem content={chat.content} role={chat.role} key={index} />
           ))}
         </Box>
-        <div
-          style={{
-            width: "100%",
-            borderRadius: 8,
-            backgroundColor: "rgb(17,27,39)",
-            display: "flex",
-            margin: "auto",
-          }}
-        >
-          {" "}
+
+        {/* Input bar */}
+        <Box className="chat-input-bar">
           <input
+            disabled={loading}
             ref={inputRef}
             type="text"
-            style={{
-              width: "100%",
-              backgroundColor: "transparent",
-              padding: "30px",
-              border: "none",
-              outline: "none",
-              color: "white",
-              fontSize: "20px",
-            }}
+            placeholder={loading ? "Generating response..." : "Ask anything…"}
+            onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+            className="chat-input"
           />
-          <IconButton onClick={handleSubmit} sx={{ color: "white", mx: 1 }}>
-            <IoMdSend />
+          <IconButton
+            disabled={loading}
+            onClick={handleSubmit}
+            sx={{
+              color: "white",
+              mx: 0.5,
+              bgcolor: "rgba(0,150,136,0.2)",
+              opacity: loading ? 0.5 : 1,
+              "&:hover": { bgcolor: "rgba(0,150,136,0.45)" },
+              borderRadius: "10px",
+              p: "10px",
+            }}
+          >
+            <IoMdSend size={20} />
           </IconButton>
-        </div>
+        </Box>
       </Box>
     </Box>
   );
