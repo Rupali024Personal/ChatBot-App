@@ -161,6 +161,7 @@ export const userLogout = async (
       path: "/",
       ...(isDev ? { domain: "localhost" } : { sameSite: "none", secure: true }),
     });
+
     return res
       .status(200)
       .json({ message: "OK", name: user.name, email: user.email });

@@ -4,6 +4,7 @@ type Props = {
   name: string;
   type: string;
   label: string;
+  autoComplete?: string;
 };
 const CustomizedInput = (props: Props) => {
   return (
@@ -23,6 +24,7 @@ const CustomizedInput = (props: Props) => {
       name={props.name}
       type={props.type}
       label={props.label}
+      autoComplete={props.autoComplete}
     ></TextField>
   );
 };

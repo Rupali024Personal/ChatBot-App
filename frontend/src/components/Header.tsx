@@ -16,13 +16,15 @@ const Header = () => {
           {auth?.isLoggedIn ? (
             <>
               <NavigationLink
-                bg="#a4fffd"
+                bg="#256b87"
+                hoverBg="#22b8b6"
                 to="/chat"
                 text="Go To Chat"
-                textColor="black"
+                textColor="white"
               />
               <NavigationLink
                 bg="#51538f"
+                hoverBg="#bee9e9"
                 textColor="white"
                 to="/"
                 text="logout"
@@ -32,13 +34,15 @@ const Header = () => {
           ) : (
             <>
               <NavigationLink
-                bg="#a4fffd"
+                bg="#256b87"
+                hoverBg="#22b8b6"
                 to="/login"
                 text="Login"
-                textColor="black"
+                textColor="white"
               />
               <NavigationLink
                 bg="#51538f"
+                hoverBg="#bee9e9"
                 textColor="white"
                 to="/signup"
                 text="Signup"

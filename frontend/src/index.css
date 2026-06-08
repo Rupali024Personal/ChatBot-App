@@ -7,6 +7,26 @@ body {
   background: #05101c;
   color: white;
   font-family: "Roboto Slab", serif;
+  scrollbar-width: thin;
+  scrollbar-color: #1ec6b6 rgba(0, 200, 180, 0.12);
+}
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 200, 180, 0.12);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1ec6b6;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #25e0cf;
 }
 
 .image-inverted {
@@ -21,6 +41,27 @@ body {
   border-radius: 10px;
   text-decoration: none;
   letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 10px 24px;
+  background: #0b1622;
+  color: white;
+}
+.nav-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(90deg, #00d9ff, #7b61ff, #00d9ff);
+  background-size: 300% 100%;
+  animation: borderFlow 4s linear infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
 }
 .MuiOutlinedInput-input-root.Mui-focused,
 .MuiOutlinedInput-notchedOutline {
@@ -37,5 +78,14 @@ body {
   }
   to {
     transform: rotate(359deg);
+  }
+}
+
+@keyframes borderFlow {
+  0% {
+    background-position: 0%;
+  }
+  100% {
+    background-position: 300%;
   }
 }

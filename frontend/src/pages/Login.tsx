@@ -7,6 +7,7 @@ import { Box, Button, Typography } from "@mui/material";
 import CustomizedInput from "../components/shared/CustomizedInput";
 import { useEffect } from "react";
 import { useAuth } from "../context/useAuth";
+import GradientButton from "../components/custom_button/GradientButton";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -46,7 +47,7 @@ const Login = () => {
       <Box
         sx={{
           p: 8,
-          mt: 8,
+          mt: 0,
           display: { xs: "none", sm: "none", md: "flex" },
         }}
       >
@@ -89,24 +90,23 @@ const Login = () => {
 
             <CustomizedInput type="email" name="email" label="Email" />
             <CustomizedInput type="password" name="password" label="Password" />
-            <Button
+            <GradientButton
               type="submit"
               sx={{
-                px: 2,
-                py: 1,
+                marginLeft: 0,
                 mt: 2,
                 width: "400px",
                 borderRadius: 2,
-                bgcolor: "#00fffc",
+
                 ":hover": {
-                  bgcolor: "white",
-                  color: "black",
+                  bgcolor: "#1d446d",
+                  color: "white",
                 },
               }}
               endIcon={<IoIosLogIn />}
             >
               Login
-            </Button>
+            </GradientButton>
           </Box>
         </form>
       </Box>

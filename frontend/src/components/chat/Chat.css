@@ -1,0 +1,251 @@
+.sidebar-card {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.sidebar-card::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 130%;
+  left: 50%;
+  top: -15%;
+  transform: translateX(-50%);
+  background-image: linear-gradient(
+    180deg,
+    rgb(0, 183, 255),
+    rgb(30, 198, 182)
+  );
+  animation: rotBGimg 10s linear infinite;
+}
+
+.sidebar-card::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #0d2233 0%, #06141f 100%);
+  z-index: 1;
+}
+
+.sidebar-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sidebar */
+.sidebar-avatar {
+  margin: 24px auto 8px;
+  width: 52px !important;
+  height: 52px !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  background: white !important;
+  color: black !important;
+  box-shadow: 0 0 0 3px rgba(0, 180, 160, 0.35);
+}
+
+.sidebar-label {
+  text-align: center;
+  color: #7ececa;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0 16px;
+}
+
+.sidebar-divider {
+  border: none;
+  border-top: 1px solid rgba(0, 90, 100, 0.5);
+  margin: 12px 24px;
+}
+
+.sidebar-hint {
+  color: #8aa8b0;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
+  padding: 0 20px;
+  margin: 8px 0;
+}
+
+/* Header */
+.chat-header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.chat-header-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(0, 150, 136, 0.4));
+}
+
+.chat-header-title {
+  font-size: 24px !important;
+  color: white;
+  font-weight: 700 !important;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.chat-header-accent {
+  color: #4db6ac;
+}
+
+/* Input Bar */
+.chat-input-bar {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #0d2233 0%, #0a1a28 100%);
+  border: 1px solid rgba(0, 100, 110, 0.5);
+  box-shadow: 0 4px 24px rgba(0, 77, 86, 0.4);
+  padding: 0 8px;
+}
+
+.chat-input {
+  flex: 1;
+  background: transparent;
+  padding: 20px 16px;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 17px;
+}
+
+.chat-input:disabled {
+  opacity: 0.7;
+}
+
+/* Loader Overlay */
+.chat-loader-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  background: rgba(2, 12, 18, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  border-radius: 12px;
+}
+
+.chat-loader-text {
+  color: #7fffe6;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* loader */
+.loader {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+}
+
+.loader div {
+  width: 8%;
+  height: 24%;
+  background: #1ec6b6;
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  opacity: 0;
+  border-radius: 50px;
+  box-shadow:
+    0 0 8px rgba(30, 198, 182, 0.6),
+    0 0 16px rgba(30, 198, 182, 0.3);
+  animation: fade458 1s linear infinite;
+}
+
+@keyframes fade458 {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.25;
+  }
+}
+
+.loader .bar1 {
+  transform: rotate(0deg) translate(0, -130%);
+  animation-delay: 0s;
+}
+
+.loader .bar2 {
+  transform: rotate(30deg) translate(0, -130%);
+  animation-delay: -1.1s;
+}
+
+.loader .bar3 {
+  transform: rotate(60deg) translate(0, -130%);
+  animation-delay: -1s;
+}
+
+.loader .bar4 {
+  transform: rotate(90deg) translate(0, -130%);
+  animation-delay: -0.9s;
+}
+
+.loader .bar5 {
+  transform: rotate(120deg) translate(0, -130%);
+  animation-delay: -0.8s;
+}
+
+.loader .bar6 {
+  transform: rotate(150deg) translate(0, -130%);
+  animation-delay: -0.7s;
+}
+
+.loader .bar7 {
+  transform: rotate(180deg) translate(0, -130%);
+  animation-delay: -0.6s;
+}
+
+.loader .bar8 {
+  transform: rotate(210deg) translate(0, -130%);
+  animation-delay: -0.5s;
+}
+
+.loader .bar9 {
+  transform: rotate(240deg) translate(0, -130%);
+  animation-delay: -0.4s;
+}
+
+.loader .bar10 {
+  transform: rotate(270deg) translate(0, -130%);
+  animation-delay: -0.3s;
+}
+
+.loader .bar11 {
+  transform: rotate(300deg) translate(0, -130%);
+  animation-delay: -0.2s;
+}
+
+.loader .bar12 {
+  transform: rotate(330deg) translate(0, -130%);
+  animation-delay: -0.1s;
+}
+
+@keyframes rotBGimg {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
