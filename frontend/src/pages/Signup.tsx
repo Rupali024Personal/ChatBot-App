@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import CustomizedInput from "../components/shared/CustomizedInput";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { IoIosLogIn } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
 

@@ -3,7 +3,7 @@ import { IoIosLogIn } from "react-icons/io";
 import { toast } from "react-hot-toast";
 
 import { useNavigate } from "react-router-dom";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import CustomizedInput from "../components/shared/CustomizedInput";
 import { useEffect } from "react";
 import { useAuth } from "../context/useAuth";
