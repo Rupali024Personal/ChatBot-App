@@ -1,12 +1,23 @@
 {
   "compilerOptions": {
-    "module": "NodeNext",
-    "rootDir": "./src",
-    "moduleResolution": "NodeNext",
     "target": "ES2022",
-    "sourceMap": true,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+
+    "rootDir": "./src",
     "outDir": "./dist",
-    "allowSyntheticDefaultImports": true
+
+    "sourceMap": true,
+
+    "strict": true,
+
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+
+    "types": ["node"],
+
+    "skipLibCheck": true
   },
-  "include": ["src/**/*.ts", "src/index.ts", "src/app.ts"]
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
 }
