@@ -109,8 +109,6 @@ The application automatically detects fenced code blocks using triple backticks:
 your code here
 ````
 
-```
-
 Detected code blocks are rendered separately from normal text and displayed with:
 
 - Syntax highlighting
@@ -152,9 +150,6 @@ These rendering enhancements provide:
 - Clear separation between text and code
 - Professional presentation of programming solutions
 - Easier reuse of generated code snippets
-```
-
----
 
 ---
 
@@ -282,3 +277,37 @@ http://localhost:5000
 - Modern Design System
 
 ---
+
+## 🚀 Future Enhancements
+
+The following features are planned for future releases:
+
+### 🤖 AI Improvements
+
+- Support for multiple AI models (Gemini, GPT, Claude, etc.)
+- Model selection directly from the chat interface
+- Streaming AI responses for a more real-time experience
+- Context-aware conversations with improved memory management
+- AI-generated conversation summaries
+
+### 💬 Chat Enhancements
+
+- Chat categorization and folders
+- Search within conversation history
+- Pin important conversations
+- Export chats as PDF or Markdown
+- Share conversations using secure links
+
+### 📎 Rich Content Support
+
+- File uploads and document analysis
+- Image understanding and image-based conversations
+- Drag-and-drop attachments
+- Support for PDFs, Word documents, and spreadsheets
+
+### 📊 Analytics
+
+- Chat usage statistics
+- AI response performance metrics
+- User activity tracking
+- Administrative dashboard for monitoring system health
