@@ -58,34 +58,16 @@ function renderInline(text: string) {
   return parts.map((part, i) => {
     if (/^\*\*[^*]+\*\*$/.test(part)) {
       return (
-        <Box
-          component="span"
-          key={i}
-          sx={{ fontWeight: 700, color: "#7fffe6" }}
-        >
+        <span key={i} className="inline-bold">
           {part.slice(2, -2)}
-        </Box>
+        </span>
       );
     }
     if (/^`[^`]+`$/.test(part)) {
       return (
-        <Box
-          component="code"
-          key={i}
-          sx={{
-            fontFamily: "monospace",
-            fontSize: "0.92em",
-            px: "6px",
-            py: "2px",
-            mx: "2px",
-            borderRadius: "6px",
-            background: "rgba(0,180,160,0.12)",
-            border: "1px solid rgba(0,180,160,0.25)",
-            color: "#9af5e0",
-          }}
-        >
+        <code key={i} className="inline-code">
           {part.slice(1, -1)}
-        </Box>
+        </code>
       );
     }
     return <span key={i}>{part}</span>;
@@ -101,15 +83,11 @@ function ResponseBlock({ text }: { text: string }) {
   const flushBullets = () => {
     if (listBuffer.length === 0) return;
     nodes.push(
-      <Box
-        component="ul"
-        key={`ul-${nodes.length}`}
-        sx={{ pl: 3, my: 1, "& li": { mb: 0.5 } }}
-      >
+      <ul key={`ul-${nodes.length}`} className="response-list">
         {listBuffer.map((item, i) => (
           <li key={i}>{renderInline(item)}</li>
         ))}
-      </Box>,
+      </ul>,
     );
     listBuffer = [];
   };
@@ -117,15 +95,11 @@ function ResponseBlock({ text }: { text: string }) {
   const flushOrdered = () => {
     if (orderedBuffer.length === 0) return;
     nodes.push(
-      <Box
-        component="ol"
-        key={`ol-${nodes.length}`}
-        sx={{ pl: 3, my: 1, "& li": { mb: 0.5 } }}
-      >
+      <ol key={`ol-${nodes.length}`} className="response-list">
         {orderedBuffer.map((item, i) => (
           <li key={i}>{renderInline(item)}</li>
         ))}
-      </Box>,
+      </ol>,
     );
     orderedBuffer = [];
   };
@@ -160,13 +134,9 @@ function ResponseBlock({ text }: { text: string }) {
       nodes.push(
         <Typography
           key={`h-${idx}`}
+          className="response-heading"
           sx={{
             fontSize: size,
-            fontWeight: 700,
-            mt: 1.5,
-            mb: 0.75,
-            color: "#bdfff0",
-            letterSpacing: 0.2,
           }}
         >
           {renderInline(heading[2])}
@@ -181,16 +151,7 @@ function ResponseBlock({ text }: { text: string }) {
     }
 
     nodes.push(
-      <Typography
-        key={`p-${idx}`}
-        sx={{
-          fontSize: 16,
-          lineHeight: 1.75,
-          my: 0.5,
-          color: "inherit",
-          fontFamily: "Work Sans, sans-serif",
-        }}
-      >
+      <Typography key={`p-${idx}`} className="response-text">
         {renderInline(line)}
       </Typography>,
     );
@@ -214,7 +175,7 @@ function MessageContent({ content }: { content: string }) {
 
         if (isCodeBlock(i)) {
           return (
-            <Box key={i} sx={styles.codeWrapper}>
+            <Box key={i} className="code-wrapper">
               <SyntaxHighlighter
                 language={extractLanguage(block)}
                 style={coldarkDark}
@@ -260,28 +221,12 @@ const ChatItem = ({
 
   if (role === "assistant") {
     return (
-      <Box sx={{ ...styles.assistantBubble, position: "relative" }}>
+      <Box className="assistant-bubble">
         <Avatar sx={{ ml: "0" }}>
           <img src="openai.png" alt="openai" width={"30px"} />
         </Avatar>
-        <Box
-          sx={{
-            position: "absolute",
-            top: 10,
-            right: 10,
-          }}
-        >
-          <IconButton
-            size="small"
-            onClick={handleCopy}
-            sx={{
-              color: "#7fffe6",
-              bgcolor: "rgba(255,255,255,0.05)",
-              "&:hover": {
-                bgcolor: "rgba(255,255,255,0.1)",
-              },
-            }}
-          >
+        <Box className="copy-button-container">
+          <IconButton size="small" onClick={handleCopy} className="copy-button">
             {copied ? (
               <CheckIcon fontSize="small" />
             ) : (
@@ -289,7 +234,7 @@ const ChatItem = ({
             )}
           </IconButton>
         </Box>
-        <Box sx={styles.bubbleContent}>
+        <Box className="bubble-content">
           <MessageContent content={content} />
         </Box>
       </Box>
@@ -297,12 +242,12 @@ const ChatItem = ({
   }
 
   return (
-    <Box sx={styles.userBubble}>
-      <Avatar sx={styles.userAvatar}>
+    <Box className="user-bubble">
+      <Avatar className="user-avatar">
         {auth?.user?.name[0]}
         {auth?.user?.name.split(" ")[1]?.[0]}
       </Avatar>
-      <Box sx={styles.bubbleContent}>
+      <Box className="bubble-content">
         <MessageContent content={content} />
       </Box>
     </Box>
@@ -310,79 +255,6 @@ const ChatItem = ({
 };
 
 const styles = {
-  assistantBubble: {
-    display: "flex",
-    gap: 1.5,
-    p: "16px 18px",
-    my: 1,
-    mr: 2,
-    borderRadius: "18px",
-
-    background:
-      "linear-gradient(135deg, rgba(10,38,50,0.95) 0%, rgba(6,22,32,0.95) 100%)",
-    // border: "1px solid rgba(0,180,160,0.22)",
-    border: "1px solid #1ec6b6",
-    boxShadow:
-      "0 8px 28px rgba(0,77,86,0.35), inset 0 1px 0 rgba(255,255,255,0.04)",
-    backdropFilter: "blur(6px)",
-    transition: "transform 0.2s ease, box-shadow 0.2s ease",
-    "&:hover": {
-      boxShadow:
-        "0 12px 36px rgba(0,200,180,0.18), inset 0 1px 0 rgba(255,255,255,0.06)",
-    },
-  },
-  userBubble: {
-    display: "flex",
-    gap: 1.5,
-    p: "16px 18px",
-    my: 1,
-    mr: 2,
-    borderRadius: "18px",
-    background:
-      "linear-gradient(135deg, rgba(0,56,72,0.95) 0%, rgba(0,32,42,0.95) 100%)",
-    border: "1px solid rgba(0,200,180,0.28)",
-
-    boxShadow:
-      "0 8px 28px rgba(0,120,130,0.3), inset 0 1px 0 rgba(255,255,255,0.05)",
-    backdropFilter: "blur(6px)",
-    transition: "transform 0.2s ease, box-shadow 0.2s ease",
-    "&:hover": {
-      boxShadow:
-        "0 12px 36px rgba(0,200,180,0.22), inset 0 1px 0 rgba(255,255,255,0.06)",
-    },
-  },
-  assistantAvatar: {
-    flexShrink: 0,
-    width: 40,
-    height: 40,
-    background: "linear-gradient(135deg, #0a2a30 0%, #053038 100%)",
-    border: "2px solid rgba(0,200,180,0.45)",
-    boxShadow: "0 4px 14px rgba(0,200,180,0.25)",
-  },
-  userAvatar: {
-    flexShrink: 0,
-    width: 40,
-    height: 40,
-    background: "linear-gradient(135deg, #003844 0%, #001820 100%)",
-    color: "white",
-    fontWeight: 700,
-    fontSize: 14,
-    border: "2px solid rgba(0,200,180,0.4)",
-    boxShadow: "0 4px 14px rgba(0,200,180,0.2)",
-  },
-  bubbleContent: {
-    flex: 1,
-    minWidth: 0,
-    overflowX: "auto",
-    color: "#e0f7f2",
-  },
-  codeWrapper: {
-    my: 1.5,
-    borderRadius: "12px",
-    overflow: "hidden",
-    border: "1px solid rgba(0,180,160,0.2)",
-    boxShadow: "inset 0 1px 8px rgba(0,0,0,0.55), 0 4px 18px rgba(0,0,0,0.35)",
-  },
   syntaxHighlighter: {
     margin: 0,
     borderRadius: 12,

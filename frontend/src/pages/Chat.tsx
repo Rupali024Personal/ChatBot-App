@@ -22,7 +22,7 @@ type Message = {
 
 const Chat = () => {
   const navigate = useNavigate();
-  const inputRef = useRef<HTMLInputElement | null>(null);
+  const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const auth = useAuth();
   const [chatMessages, setChatMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
@@ -209,13 +209,18 @@ const Chat = () => {
 
         {/* Input bar */}
         <Box className="chat-input-bar">
-          <input
+          <textarea
             disabled={loading}
             ref={inputRef}
-            type="text"
             placeholder={loading ? "Generating response..." : "Ask anything…"}
-            onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
             className="chat-input"
+            rows={1}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                handleSubmit();
+              }
+            }}
           />
           <IconButton
             disabled={loading}
