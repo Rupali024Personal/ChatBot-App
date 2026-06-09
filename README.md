@@ -278,7 +278,7 @@ http://localhost:5000
 
 ---
 ### Application Url
-https://chat-bot-app-five.vercel.app/chat
+https://chat-bot-app-five.vercel.app
 
 ## 🚀 Future Enhancements
 
